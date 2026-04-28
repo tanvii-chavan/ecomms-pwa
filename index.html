@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PWA Shop</title>
+
+  <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+  <h1>🛒 My PWA Shop</h1>
+  <p>Simple deployed app</p>
+
+  <button onclick="add()">Add Item</button>
+  <p id="cart"></p>
+
+  <script>
+    let count = localStorage.getItem("cart") || 0;
+
+    function add() {
+      count++;
+      localStorage.setItem("cart", count);
+      document.getElementById("cart").innerText = "Items: " + count;
+    }
+
+    document.getElementById("cart").innerText = "Items: " + count;
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js");
+    }
+  </script>
+</body>
+</html>
